@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة إدارة TaalTuin</title>
+  <style>
+    :root{color-scheme:light dark;--paper:#fff;--bg:#f7f9f5;--ink:#213d37;--line:#e1e9e3;--accent:#24644f}
+    @media(prefers-color-scheme:dark){:root{--paper:#22332e;--bg:#172521;--ink:#edf5ee;--line:#3b4e45;--accent:#a6e8bc}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+    main{max-width:52rem;margin:auto;padding:1.25rem}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+    a{color:var(--accent)}select{font:inherit;color:inherit;background:var(--paper);min-height:44px;padding:.3rem .6rem;border:1px solid var(--line);border-radius:.7rem}
+    section{margin-top:1rem;padding:1.2rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+    h1{margin:.75rem 0 0}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0}dt{font-weight:600}dd{margin:0;font-size:1.7rem;font-weight:750}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./" id="back">العودة إلى TaalTuin</a>
+      <select aria-label="اللغة · Taal · Language" id="lang">
+        <option value="ar">العربية</option><option value="nl">Nederlands</option><option value="en">English</option>
+      </select>
+    </header>
+    <h1 id="heading">لوحة إدارة TaalTuin</h1>
+    <section aria-label="حالة محتوى TaalTuin">
+      <dl>
+        <div><dt id="cards">بطاقات مسودة</dt><dd data-count="3145"></dd></div>
+        <div><dt id="topics">أقسام</dt><dd data-count="41"></dd></div>
+        <div><dt id="photos">صور مرخّصة</dt><dd data-count="6"></dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2 id="editing">تعديل المحتوى</h2>
+      <p id="status">تعرض هذه الصفحة حالة المحتوى المنشور. تعديل الكلمات والصور يتطلب تسجيل الدخول إلى لوحة الإدارة المحمية في نسخة TaalTuin المتصلة بالخادم.</p>
+    </section>
+  </main>
+  <script>
+    const translations={
+      ar:{back:'العودة إلى TaalTuin',heading:'لوحة إدارة TaalTuin',cards:'بطاقات مسودة',topics:'أقسام',photos:'صور مرخّصة',editing:'تعديل المحتوى',status:'تعرض هذه الصفحة حالة المحتوى المنشور. تعديل الكلمات والصور يتطلب تسجيل الدخول إلى لوحة الإدارة المحمية في نسخة TaalTuin المتصلة بالخادم.'},
+      nl:{back:'Terug naar TaalTuin',heading:'TaalTuin-beheer',cards:'Conceptkaarten',topics:'Onderwerpen',photos:'Gelicentieerde foto’s',editing:'Inhoud bewerken',status:'Deze pagina toont de status van de gepubliceerde inhoud. Om woorden en foto’s te wijzigen, meld je je aan bij het beveiligde beheer van de TaalTuin-server.'},
+      en:{back:'Back to TaalTuin',heading:'TaalTuin administration',cards:'Draft cards',topics:'Topics',photos:'Licensed photos',editing:'Edit content',status:'This page shows the status of the published content. Editing words and images requires signing in to the protected admin panel on the TaalTuin server.'}
+    };
+    const selector=document.getElementById('lang');
+    function show(language){
+      if(!Object.hasOwn(translations,language))language='ar';
+      selector.value=language;
+      document.documentElement.lang=language;
+      document.documentElement.dir=language==='ar'?'rtl':'ltr';
+      for(const [id,value] of Object.entries(translations[language])){
+        document.getElementById(id).textContent=value;
+      }
+      document.title=translations[language].heading;
+      for(const counter of document.querySelectorAll('[data-count]')){
+        counter.textContent=new Intl.NumberFormat(language).format(Number(counter.dataset.count));
+      }
+    }
+    selector.addEventListener('change',()=>show(selector.value));
+    show(new URLSearchParams(location.search).get('lang')||'ar');
+  </script>
+</body>
+</html>
