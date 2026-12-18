@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مصادر الصور | TaalTuin</title>
+<style>body{font:1rem/1.8 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#213d37;background:#f7f9f5}a{color:#24644f}li{margin-block:.55rem}</style>
+<main><a id="back" href="./">العودة إلى TaalTuin</a><h1 id="title">مصادر الصور</h1><ul><li><span lang="nl" dir="ltr">de hond</span> · <a href="https://commons.wikimedia.org/wiki/File:Golden_Retriever_Carlos_im_Wald_%2810580536693%29.jpg">Dirk Vorderstraße</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><span lang="nl" dir="ltr">de kat</span> · <a href="https://commons.wikimedia.org/wiki/File:Domestic_Cat_%28Felis_catus%29.jpg">Ryan Hodnett</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><span lang="nl" dir="ltr">het paard</span> · <a href="https://commons.wikimedia.org/wiki/File:Brown_Horse_in_Green_Grass_Field.jpg">Aeastabrook33</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><span lang="nl" dir="ltr">de olifant</span> · <a href="https://commons.wikimedia.org/wiki/File:Loxodonta_africana_1.jpg">Franz Xaver</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><span lang="nl" dir="ltr">de appel</span> · <a href="https://commons.wikimedia.org/wiki/File:Apple_on_red_background.jpg">FTKelle</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li><li><span lang="nl" dir="ltr">de fiets</span> · <a href="https://commons.wikimedia.org/wiki/File:Lulu_Bike_City_side_view.jpg">Glurois</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li></ul></main>
+<script>
+const language=new URLSearchParams(location.search).get('lang');
+const labels={ar:['مصادر الصور','العودة إلى TaalTuin'],nl:['Fotobronnen','Terug naar TaalTuin'],en:['Photo credits','Back to TaalTuin']};
+if(Object.hasOwn(labels,language)){
+  document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+  document.getElementById('title').textContent=labels[language][0];
+  document.getElementById('back').textContent=labels[language][1];
+  document.title=labels[language][0]+' | TaalTuin';
+}
+</script></html>
